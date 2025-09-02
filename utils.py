@@ -42,13 +42,15 @@ def config(dataset, bs):
         ])
         bs = bs
         n = 400
-        dataset = ImageFolder('./dataset/orl', transform=TwoCropTransform(transform1, transform2))
+        path = '\dataset\orl'
+        dataset = ImageFolder(path, transform=TwoCropTransform(transform1, transform2))
         alpha = 0.2
         dim = 3
         ro = 1
         t = 0.2
         M = 250
         optim = 'sgd'
+        orl_ckp_path = 'resnet18_face112.pth'
 
     elif dataset == 'coil100':
         transform1 = transforms.Compose([
@@ -73,18 +75,19 @@ def config(dataset, bs):
         ])
         bs = bs
         n = 7200
-
-        dataset = ImageFolder('./dataset/coil-100', transform=TwoCropTransform(transform1, transform2))
+        path = '\dataset\coil-100'
+        dataset = ImageFolder(path, transform=TwoCropTransform(transform1, transform2))
         alpha = 0.04
         dim = 12
         ro = 8
         t = 0.07
         M = 300
         optim = 'adam'
+        orl_ckp_path = None
 
     shuffled_indices = np.random.permutation(len(dataset))
     dataset = Subset(dataset, shuffled_indices)
 
     dataloader = DataLoader(dataset, batch_size=bs, shuffle=False)
 
-    return dataloader, n, alpha, dim, ro, t, M, optim
+    return dataloader, n, alpha, dim, ro, t, M, optim, orl_ckp_path
